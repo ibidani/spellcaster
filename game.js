@@ -28,7 +28,9 @@
     const path = (sentence ? 'sentences/' : 'audio/') + word + '.mp3';
     const audio = voice = new Audio(globalThis.recordings?.[path] || path);
     audio.preservesPitch = true;
-    audio.playbackRate = data.slowVoice ? 0.85 : 1;
+    audio.playbackRate = sentence
+      ? (data.slowVoice ? 0.85 : 1)
+      : (data.slowVoice ? 0.70 : 0.80);
     $(sentence ? 'sentence' : 'listen').classList.add('pressed');
     audio.onended = () => { if (audio === voice) stopVoice(); };
     audio.play().catch(() => {

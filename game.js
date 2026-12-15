@@ -1,0 +1,349 @@
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const input = $('answer'), dialog = document.querySelector('dialog');
+  const store = 'spellcaster.rally.v3';
+  const deck = [...WORDS, ...EXTRA_WORDS];
+  let saved;
+  try { saved = JSON.parse(localStorage.getItem(store)); } catch {}
+  const game = new Rally(deck, saved);
+  const data = game.data;
+  let track = data.track, voice, moving = false;
+  const say = text => $('message').textContent = text;
+  const effect = name => { if (!data.quiet) sfx(name); };
+  function save() {
+    try { localStorage.setItem(store, JSON.stringify(data)); }
+    catch { $('storage').textContent = 'Keep this page open. Saving is unavailable.'; }
+  }
+  function stopVoice() {
+    voice?.pause();
+    voice = null;
+    $('listen').classList.remove('pressed');
+    $('sentence').classList.remove('pressed');
+  }
+  function hear(sentence=false) {
+    if (!game.current || moving) return;
+    stopVoice();
+    const word = game.current.word;
+    const path = (sentence ? 'sentences/' : 'audio/') + word + '.mp3';
+    const audio = voice = new Audio(globalThis.recordings?.[path] || path);
+    audio.preservesPitch = true;
+    audio.playbackRate = data.slowVoice ? 0.85 : 1;
+    $(sentence ? 'sentence' : 'listen').classList.add('pressed');
+    audio.onended = () => { if (audio === voice) stopVoice(); };
+    audio.play().catch(() => {
+      if (audio !== voice) return;
+      stopVoice();
+      say('Tap the speaker again, or try a hint.');
+    });
+  }
+  $('listen').onclick = () => { hear(); input.focus({preventScroll:true}); };
+  $('sentence').onclick = () => { hear(true); input.focus({preventScroll:true}); };
+  $('sound').setAttribute('aria-pressed', String(!data.quiet));
+  $('sound').onclick = () => {
+    data.quiet = !data.quiet;
+    $('sound').setAttribute('aria-pressed', String(!data.quiet));
+    save();
+    effect('clean');
+  };
+  $('slowVoice').checked = !!data.slowVoice;
+  $('slowVoice').onchange = () => {
+    data.slowVoice = $('slowVoice').checked;
+    save();
+  };
+  function showDialog(lesson) {
+    $('rules').hidden = lesson;
+    $('lesson').hidden = !lesson;
+    $('dialogTitle').textContent = lesson ? 'Take a look' : 'How to race';
+    $('close').textContent = lesson ? 'Hide & try' : 'Got it';
+    if (lesson) {
+      game.help();
+      save();
+      strategy();
+      $('chunks').replaceChildren(...game.current.parts.map(part => {
+        const span = document.createElement('span');
+        span.textContent = part;
+        return span;
+      }));
+      $('tip').textContent = game.current.tip;
+    }
+    dialog.showModal();
+    $('close').focus();
+  }
+  $('about').onclick = () => { if (!moving) showDialog(false); };
+  $('hint').onclick = () => { if (!moving) showDialog(true); };
+  dialog.onclose = () => {
+    $('chunks').replaceChildren();
+    $('tip').textContent = '';
+    if (game.current && !moving) input.focus({preventScroll:true});
+  };
+  function mode(name) {
+    document.body.dataset.mode = name;
+    $('select').hidden = $('lobby').hidden = name !== 'grid';
+    $('hud').hidden = name === 'grid';
+    $('pit').hidden = name !== 'race';
+    $('results').hidden = name !== 'results';
+    $('cups').textContent = data.trophies.reduce((a,b) => a+b,0);
+  }
+  $('myCar').querySelector('.sprite').innerHTML = kart(false);
+  $('byteCar').querySelector('.sprite').innerHTML = kart(true);
+  function grid(index) {
+    if (game.current) return;
+    mode('grid');
+    track = (index + Rally.tracks.length) % Rally.tracks.length;
+    data.grid = track;
+    save();
+    window.rally3D?.update(track % 3,'grid',0,0,false);
+    const course = Rally.tracks[track];
+    $('horizon').innerHTML = scenery(track % 3);
+    $('track').textContent = course.name;
+    $('level').textContent = course.level;
+    $('best').textContent = 'Level ' + (track+1) + '/' + Rally.tracks.length + (data.best[track] ? ' · Best ' + data.best[track] : '');
+    $('target').textContent = 'Beat ' + course.pace.reduce((a,b) => a+b,0) + ' points!';
+    $('tracks').replaceChildren(...Rally.tracks.map((_,i) => {
+      const dot = document.createElement('i');
+      if (i === track) dot.className = 'active';
+      return dot;
+    }));
+  }
+  $('prev').onclick = () => grid(track-1);
+  $('next').onclick = () => grid(track+1);
+  $('change').onclick = () => grid(track);
+  function start() {
+    if (moving) return;
+    if (!game.start(track)) return;
+    effect('start');
+    save();
+    turn(true);
+  }
+  $('start').onclick = $('again').onclick = start;
+  function score() {
+    window.rally3D?.update(track % 3,document.body.dataset.mode,game.player,game.byte,false);
+    $('youScore').textContent = game.player;
+    $('byteScore').textContent = game.byte;
+    // On the last move pan to the flag, keeping the actual gap intact.
+    const offset = game.finished ? 19 - Math.max(game.player,game.byte) : 0;
+    $('myCar').style.setProperty('--pos', game.player + offset);
+    $('byteCar').style.setProperty('--pos', game.byte + offset);
+    const n = game.race.turns.length;
+    $('wordNo').textContent = game.finished ? 'FINISH' : 'WORD ' + (moving ? n : n+1) + ' / 5';
+    $('dots').replaceChildren(...Array.from({length:5},(_,i) => {
+      const dot = document.createElement('i');
+      dot.className = i<n ? 'filled' : i===n && !moving ? 'now' : '';
+      if (game.race.stars.includes(i)) {
+        dot.classList.add('star');
+        dot.textContent = '★';
+      }
+      return dot;
+    }));
+  }
+  function strategy() {
+    const r = game.race;
+    window.rally3D?.update(track % 3,'race',game.player,game.byte,r.boost);
+    $('boost').disabled = !game.clean || game.remaining === 0;
+    $('boost').setAttribute('aria-pressed', String(r.boost));
+    $('fuel').textContent = r.boost ? 'Boost ON' : 'Boost ×' + game.remaining;
+    document.body.classList.toggle('charged',r.boost);
+    if (r.hinted) say('Finish from memory for +1!');
+    else if (r.errors) say('Fix your word for +1.');
+    else if (r.boost) say('First try gets +' + game.power + '! Keep the boost if you miss.');
+    else if (data.history[game.current.word]?.repair) say('Comeback word!' + (game.remaining ? ' Boost for +' + game.power + '?' : ' Can you get it in one?'));
+    else if (r.turns.length === 4) {
+      const need = game.byte + game.track.pace[4] + 1 - game.player;
+      say(need >= 4 && need <= 5 && game.remaining ? 'Boost for +5 and nail it to win!' :
+        game.remaining ? 'Last word! A boost could get you +5.' : 'Last word! Give it your best shot.');
+    } else if (game.star && game.remaining) say('Byte thinks this one’s tricky. Boost for +5?');
+    else if (!game.remaining) say('First try gets +3. A fix gets +1.');
+    else if (!r.turns.length) say('Boost for +4 now or save it for a ★ word (+5).');
+    else if (game.player < game.byte) say('Catch Byte! A first try earns +3, or +4 with a boost.');
+    else if (game.player === game.byte) say('Neck and neck! +3 or boost for +4?');
+    else say('You’re ahead! +3 or boost for +4?');
+  }
+  $('boost').onclick = () => {
+    if (moving) return;
+    if (game.toggle()) effect('boost');
+    save();
+    strategy();
+    input.focus({preventScroll:true});
+  };
+  function turn(playAudio) {
+    mode('race');
+    score();
+    input.readOnly = false;
+    input.value = game.race.draft;
+    input.classList.toggle('has-text',!!input.value);
+    $('clear').hidden = !input.value;
+    $('clue').textContent = game.current.clue;
+    strategy();
+    input.focus({preventScroll:true});
+    if (game.race.lastGuess && game.race.lastGuess === input.value) showFix();
+    if (playAudio) hear();
+    else if (!game.race.lastGuess && game.clean && !game.race.boost) say('Tap the speaker to hear your word.');
+  }
+
+  function showFix() {
+    const {start,end,expected,kind} = spellingFix(input.value.toLowerCase(),game.current.word);
+    const joined = expected.length === 1 ? 'letter' : 'letters';
+    const precise = (game.race.errors > 1 || game.race.hinted) && expected.length <= 3 && expected.length < game.current.word.length;
+    const change = {
+      insert:precise ? 'Add “' + expected + '” at the cursor.' : 'Missing ' + joined + '! Type at the cursor.',
+      swap:'Type “' + expected + '” over the highlight.',
+      remove:'Delete the highlighted part.',
+      replace:precise ? 'Change the highlight to “' + expected + '”.' : 'Fix the highlighted part. Keep the rest!'
+    };
+    const near = input.value.slice(0,start) + expected + input.value.slice(end);
+    const onlyOneSpot = near.toLowerCase() === game.current.word;
+    const note = game.race.savedBoost && game.race.errors === 1 ? 'Boost saved. ' : '';
+    say(note + (!onlyOneSpot || expected.length > 3 ?
+      'Check a few letters. Tap Hint for a peek.' : change[kind] || 'Check your word.'));
+    input.focus({preventScroll:true});
+    input.setSelectionRange(start,end);
+  }
+  function celebrate() {
+    $('burst').replaceChildren(...Array.from({length:42},(_,i) => {
+      const piece = document.createElement('i');
+      piece.style.setProperty('--x', (Math.random()-.5) * $('scene').clientWidth + 'px');
+      piece.style.setProperty('--y', (-70-Math.random()*210)+'px');
+      piece.style.setProperty('--color',['#ff4864','#65f1cc','#ffe037','#9864ff'][i%4]);
+      return piece;
+    }));
+    setTimeout(() => $('burst').replaceChildren(),1500);
+  }
+  function results(fresh) {
+    mode('results');
+    score();
+    const won = game.player > game.byte;
+    const solo = game.race.turns.filter(t => t.clean).length;
+    $('verdict').textContent = won ? 'You beat Byte!' : game.player === game.byte ? 'Photo finish! A tie!' : 'Byte wins this one!';
+    const stats = solo === 5 ? 'Perfect race!' :
+      solo + (solo === 1 ? ' first try' : ' first tries') + ' • ' + (5-solo) + ' fixed';
+    $('recap').textContent = stats + ' • Best ' + data.best[track] + ' / 19';
+    $('roundWords').replaceChildren(...game.race.turns.map(t => {
+      const el = document.createElement('span');
+      el.textContent = t.word;
+      if (!t.clean) el.className = 'fixed';
+      return el;
+    }));
+    if (fresh) {
+      effect(won ? 'win' : 'finish');
+      if (won) celebrate();
+    }
+    $('again').focus({preventScroll:true});
+  }
+
+  $('play').onsubmit = event => {
+    event.preventDefault();
+    if (moving || !game.current || dialog.open) return;
+    const turnResult = game.submit(input.value);
+    if (turnResult === null) { input.focus(); return; }
+    save();
+    if (!turnResult) {
+      strategy();
+      effect('fix');
+      showFix();
+      return;
+    }
+    moving = true;
+    $('clear').hidden = true;
+    $('myGain').textContent = '+' + turnResult.points;
+    $('botGain').textContent = '+' + game.track.pace[game.race.turns.length-1];
+    input.readOnly = true;
+    stopVoice();
+    document.body.classList.remove('charged');
+    document.body.classList.add('moving');
+    document.body.classList.toggle('turbo', turnResult.points >= 4);
+    score();
+    window.rally3D?.move(turnResult.points,game.finished);
+    effect(turnResult.points >= 4 ? 'boost' : turnResult.clean ? 'clean' : 'recover');
+    const cheer = turnResult.comeback ? 'Comeback!' : turnResult.points >= 4 ? 'Turbo!' :
+      turnResult.clean ? 'Nailed it!' : 'Great fix!';
+    const margin = game.player - game.byte;
+    const reaction = margin === 0 ? 'Side by side!' : margin > 0 ? 'You’re in front!' : 'Byte leads by ' + -margin + '.';
+    say(cheer + ' +' + turnResult.points + '   ' + reaction);
+    setTimeout(() => {
+      moving = false;
+      document.body.classList.remove('moving','turbo');
+      if (game.finished) results(true);
+      else turn(true);
+    }, 980);
+  };
+
+  function changed() {
+    const r = game.race;
+    if (!r || moving || !game.current) return;
+    if (input.value.length>r.draft.length) window.rally3D?.rev();
+    input.classList.toggle('has-text',!!input.value);
+    if (r.lastGuess && r.draft === r.lastGuess) say('Check the whole word when you’re ready.');
+    if (/[^a-z]/.test(input.value)) {
+      const before = input.value.slice(0,input.selectionStart).replace(/[^a-z]/gi,'');
+      input.value = input.value.toLowerCase().replace(/[^a-z]/g,'');
+      input.setSelectionRange(before.length,before.length);
+    }
+    r.draft = input.value;
+    $('clear').hidden = !input.value;
+    save();
+  }
+  input.oninput = changed;
+  $('clear').onclick = () => {
+    if (moving || !game.current) return;
+    input.value = '';
+    changed();
+    input.focus({preventScroll:true});
+    strategy();
+  };
+  const keysByCharacter = new Map();
+  for (const letters of ['QWERTYUIOP','ASDFGHJKL','ZXCVBNM⌫']) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    for (const key of letters) {
+      const button = document.createElement('button');
+      keysByCharacter.set(key === '⌫' ? 'BACKSPACE' : key,button);
+      button.type = 'button';
+      button.textContent = key;
+      if (key === '⌫') {
+        button.className = 'erase';
+        button.setAttribute('aria-label','Backspace');
+      }
+      button.onpointerdown = e => e.preventDefault();
+      button.onclick = () => {
+        if (moving || !game.current) return;
+        const {selectionStart:a,selectionEnd:b} = input;
+        if (key === '⌫') input.setRangeText('',a === b ? Math.max(0,a-1) : a,b,'end');
+        else if (input.value.length-(b-a) < input.maxLength) input.setRangeText(key.toLowerCase(),a,b,'end');
+        input.focus({preventScroll:true});
+        changed();
+      };
+      row.append(button);
+    }
+    $('keys').append(row);
+  }
+  document.addEventListener('keydown', e => {
+    if (dialog.open || e.altKey || e.metaKey || e.ctrlKey || moving) return;
+    if (document.body.dataset.mode === 'grid') {
+      if (e.key === 'ArrowRight') grid(track+1);
+      if (e.key === 'ArrowLeft') grid(track-1);
+      if (e.key === 'Enter' && !e.repeat && e.target === document.body) start();
+    } else if (game.current) {
+      if (/^[a-z]$/i.test(e.key) || e.key === 'Backspace') {
+        input.focus({preventScroll:true});
+        const key=keysByCharacter.get(e.key.toUpperCase());
+        if(key) {
+          key.classList.add('pressed');
+          setTimeout(()=>key.classList.remove('pressed'),105);
+        }
+      }
+      if (e.key === 'Enter' && e.shiftKey && e.target===input && input.value && game.clean && game.remaining && !game.race.boost) {
+        game.toggle();
+      }
+      if (e.key === ' ' && e.target === input) {
+        e.preventDefault();
+        if (!e.repeat) hear(e.shiftKey);
+      }
+    }
+  });
+  $('horizon').innerHTML = scenery(track % 3);
+  if (!game.current && Rally.tracks[data.grid]) grid(data.grid);
+  else if (game.finished) results(false);
+  else if (game.current) turn(false);
+  else grid(track);
+})();

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff8e8">
+<title>SpellCaster • Rocket Rally</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="grid">
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<symbol id="flag" viewBox="0 0 56 48"><g transform="skewX(-12) translate(12 3)"><rect width="39" height="24" rx="1" fill="#fff"/><path d="M0 0h10v8h10V0h10v8h10v8H30v8H20v-8H10v8H0v-8h10V8H0ZM20 8v8h10V8Z" fill="currentColor"/><path d="M0 40V0H40V24H0" stroke="currentColor" fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></g></symbol>
+<symbol id="bolt" viewBox="0 0 32 36"><path fill="#ffda44" d="M15 2H30L20 15H29L5 34 12 20H3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></symbol>
+<symbol id="cup" viewBox="0 0 32 32"><g stroke="currentColor" stroke-width="2.6" fill="#ffca33" stroke-linejoin="round"><path d="M8 6H2Q1 16 11 16H21Q31 16 30 6H24M14 17V25L8 26V29H24V26L18 25V17Z"/><path d="M7 3Q7 20 16 20T25 3Z"/></g><path d="M12 7Q12 13 14 14" stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="hear" viewBox="0 0 32 32"><path d="M3 11H8L15 5V27L8 21H3Z" fill="currentColor"/><path d="M20 10Q26 16 20 22M24 5Q35 16 24 27" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="music" viewBox="0 0 32 32"><path d="M12 23V8L26 5V20M12 12L26 9" stroke="currentColor" stroke-width="3.3" fill="none" stroke-linejoin="round"/><g fill="currentColor"><ellipse cx="8" cy="24" rx="5.6" ry="4.5"/><ellipse cx="22" cy="21" rx="5.6" ry="4.5"/></g></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12H19M12 4L20 12 12 20" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="bulb" viewBox="0 0 26 26"><path d="M9 19C9 15 5 15 5 10A8 8 0 0 1 21 10C21 15 17 15 17 19ZM10 23H16" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" fill="#ffda44"/><path d="M13 19V13L10 10M13 13L16 10" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+</defs></svg>
+<header>
+<h1><svg aria-hidden="true"><use href="#flag"/></svg>Spell<span>Caster</span></h1>
+<div class="tally"><svg aria-hidden="true"><use href="#cup"/></svg><span id="cups">0</span><span class="sr"> victories</span></div>
+<button class="round" id="camera" hidden aria-label="Chase camera" aria-pressed="false" title="Chase camera"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 10H9L12 6H20L23 10H29V26H3Z"/><circle cx="16" cy="17" r="5"/></svg></button>
+<button class="round" id="sound" aria-label="Sound effects" aria-pressed="true" title="Sound effects"><svg><use href="#music"/></svg></button>
+<button class="round" id="about" aria-label="How to play">?</button>
+</header>
+<main>
+<section id="scene" aria-label="Race track">
+ <canvas id="race3d" aria-hidden="true"></canvas>
+ <div id="horizon"></div>
+ <div id="select" hidden>
+  <button id="prev" class="round nav" aria-label="Previous track"><svg><use href="#arrow"/></svg></button>
+  <div class="title"><div id="level"></div><h2 id="track"></h2><div id="best"></div></div>
+  <button id="next" class="round nav" aria-label="Next track"><svg><use href="#arrow"/></svg></button>
+ </div>
+ <div id="hud" hidden>
+   <div id="me">YOU <b id="youScore">0</b></div>
+   <div id="distance"><span id="wordNo"></span><div id="dots" aria-hidden="true"></div></div>
+   <div id="bot">BYTE <b id="byteScore">0</b></div>
+ </div>
+ <div id="road">
+   <div class="markings"></div><div class="checks"></div>
+   <div class="lane opponent"><div class="car" id="byteCar"><div class="sprite"></div><div class="plate">BYTE</div><span class="gain" id="botGain"></span></div></div>
+   <div class="lane player"><div class="car" id="myCar"><div class="sprite"></div><div class="plate">YOU</div><span class="gain" id="myGain"></span></div></div>
+ </div>
+ <div id="burst" aria-hidden="true"></div>
+</section>
+<section id="lobby" hidden>
+ <h2>Can you beat Byte?</h2>
+ <p>Drive the red kart. 5 words. 2 boosts. <span id="target"></span></p>
+ <button class="primary" id="start">Start race <svg><use href="#arrow"/></svg></button>
+ <div id="tracks"></div>
+</section>
+<section id="pit" hidden>
+ <div id="question">
+  <button id="listen" aria-label="Hear word"><svg><use href="#hear"/></svg><span><span class="wide">Hear </span>word</span></button>
+  <button id="sentence" title="Hear the sentence"><svg aria-hidden="true"><use href="#hear"/></svg><span id="clue"></span><span class="sr">Hear sentence</span></button>
+  <button id="hint"><svg><use href="#bulb"/></svg>Hint</button>
+ </div>
+ <form id="play" autocomplete="off">
+  <div id="line">
+   <div id="entry"><input id="answer" aria-describedby="message" name="spelling" aria-label="Your spelling" autocomplete="off" spellcheck="false" inputmode="none" autocorrect="off" autocapitalize="off" maxlength="22" placeholder="Spell the word…"><button id="clear" type="button" aria-label="Clear word" title="Clear word" hidden>×</button></div>
+   <button id="go" class="primary">Go! <svg><use href="#arrow"/></svg></button>
+  </div>
+  <div id="strategy">
+    <button id="boost" type="button" aria-pressed="false"><svg><use href="#bolt"/></svg><span id="fuel"></span></button>
+    <div id="message" role="status"></div>
+  </div>
+  <div id="keys"></div>
+ </form>
+</section>
+<section id="results" hidden>
+ <h2 id="verdict"></h2><p id="recap"></p>
+ <div id="roundWords"></div>
+ <div class="actions"><button id="change">Tracks</button><button id="again" class="primary">Race again <svg><use href="#arrow"/></svg></button></div>
+</section>
+</main>
+<dialog aria-labelledby="dialogTitle">
+ <h2 id="dialogTitle">How to race</h2>
+ <div id="rules">
+  <p>Hear each word, spell it, then hit <strong>Go!</strong> or Enter. Both cars move when you solve it. Take your time. Tap a sentence to hear it with the word filled in.</p>
+  <p><b>+3</b> for a first try. <b>+1</b> after a hint or a fix. You can edit your word right where it went wrong.</p>
+  <p><b>Boost</b> before you submit for <b>+4</b> on a first try, or <b>+5</b> on a ★ word. You get two boosts per race. You keep the boost if you miss.</p>
+  <p>After five words, the car farther ahead wins. A perfect race always wins!</p>
+  <label class="speech"><input type="checkbox" id="slowVoice"> Slower speech</label>
+  <label class="motion"><input type="checkbox" id="motion"> Reduce motion</label>
+  <small id="storage">Progress saves on this device. Space replays the word. Shift + Space reads the clue. Shift + Enter boosts. The camera switches views.</small>
+ </div>
+ <div id="lesson" hidden><div id="chunks"></div><p id="tip"></p></div>
+ <form method="dialog"><button id="close" class="primary">Got it</button></form>
+</dialog>
+<script src="words.js"></script><script src="extra-words.js"></script>
+<script src="engine.js"></script><script src="correction.js"></script>
+<script src="sound.js"></script><script src="scenery.js"></script><script src="karts.js"></script>
+<script src="vendor/three.min.js"></script><script src="models.js"></script><script src="courses.js"></script><script src="drive.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

@@ -318,9 +318,13 @@ dialog::backdrop{background:#231b46a6}
 #scene.rendered .popScore.gold{color:#ffe336}
 .motion{display:none}
 .speech,body:has(.rendered) .motion{display:flex;gap:10px;align-items:center;margin:12px 0}
-#slowVoice,#motion{width:22px;height:22px;accent-color:var(--grape)}
+#nativeKeyboard,#slowVoice,#motion{width:22px;height:22px;accent-color:var(--grape)}
 body:has(#motion:checked) *,body:has(#motion:checked) *:before{animation:none!important;transition:none!important}
 body:has(#motion:checked) #burst{display:none}
 .row button.pressed,.row button:active{background:#ffdf56}
 #answer.has-text{letter-spacing:.03em}
 @media(max-width:380px){#entry input.has-text{letter-spacing:0;padding-left:6px}}
+
+/* Leave room to scroll the answer and feedback above a phone keyboard. */
+body.typing #keys{display:none}
+body.typing{padding-bottom:calc(100vh - var(--visible-height, 50vh))}

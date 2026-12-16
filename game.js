@@ -53,6 +53,35 @@
     data.slowVoice = $('slowVoice').checked;
     save();
   };
+  const native = $('nativeKeyboard');
+  native.checked = data.nativeKeyboard !== false;
+  input.inputMode = native.checked ? 'text' : 'none';
+  native.onchange = () => {
+    data.nativeKeyboard = native.checked;
+    input.inputMode = native.checked ? 'text' : 'none';
+    save();
+    fitKeyboard();
+  };
+
+  // Mobile keyboards typically shrink the visual viewport, leaving the layout intact.
+  const viewport = window.visualViewport;
+  function fitKeyboard() {
+    const open = native.checked && viewport && viewport.scale === 1 &&
+      innerHeight - viewport.height > 100 && document.body.dataset.mode === 'race';
+    document.body.classList.toggle('typing', !!open);
+    if (open) document.body.style.setProperty('--visible-height', viewport.height + 'px');
+    if (open && document.activeElement === input) {
+      const rect = $('pit').getBoundingClientRect();
+      const target = rect.height <= viewport.height ? rect : $('line').getBoundingClientRect();
+      const bottom = viewport.offsetTop + viewport.height;
+      if (target.bottom > bottom) window.scrollBy(0, target.bottom - bottom);
+      else if (target.top < viewport.offsetTop) window.scrollBy(0, target.top - viewport.offsetTop);
+    }
+  }
+  viewport?.addEventListener('resize', fitKeyboard);
+  input.addEventListener('focus', fitKeyboard);
+  // Keep focus between turns so the phone keyboard stays open.
+  input.onbeforeinput = e => { if (moving) e.preventDefault(); };
   function showDialog(lesson) {
     $('rules').hidden = lesson;
     $('lesson').hidden = !lesson;
@@ -81,6 +110,7 @@
   };
   function mode(name) {
     document.body.dataset.mode = name;
+    if (name !== 'race') document.body.classList.remove('typing');
     $('select').hidden = $('lobby').hidden = name !== 'grid';
     $('hud').hidden = name === 'grid';
     $('pit').hidden = name !== 'race';
@@ -171,7 +201,7 @@
   function turn(playAudio) {
     mode('race');
     score();
-    input.readOnly = false;
+    input.removeAttribute("aria-readonly");
     input.value = game.race.draft;
     input.classList.toggle('has-text',!!input.value);
     $('clear').hidden = !input.value;
@@ -249,7 +279,7 @@
     $('clear').hidden = true;
     $('myGain').textContent = '+' + turnResult.points;
     $('botGain').textContent = '+' + game.track.pace[game.race.turns.length-1];
-    input.readOnly = true;
+    input.setAttribute('aria-readonly','true');
     stopVoice();
     document.body.classList.remove('charged');
     document.body.classList.add('moving');
@@ -285,7 +315,11 @@
     $('clear').hidden = !input.value;
     save();
   }
-  input.oninput = changed;
+  input.oninput = e => {
+    if (moving) { input.value = game.race.turns.at(-1).word; return; }
+    if (!e.isComposing) changed();
+  };
+  input.oncompositionend = () => { if (!moving) changed(); };
   $('clear').onclick = () => {
     if (moving || !game.current) return;
     input.value = '';
@@ -320,15 +354,18 @@
     $('keys').append(row);
   }
   document.addEventListener('keydown', e => {
-    if (dialog.open || e.altKey || e.metaKey || e.ctrlKey || moving) return;
+    if (e.isComposing || dialog.open || e.altKey || e.metaKey || e.ctrlKey || moving) return;
     if (document.body.dataset.mode === 'grid') {
       if (e.key === 'ArrowRight') grid(track+1);
       if (e.key === 'ArrowLeft') grid(track-1);
       if (e.key === 'Enter' && !e.repeat && e.target === document.body) start();
     } else if (game.current) {
       if (/^[a-z]$/i.test(e.key) || e.key === 'Backspace') {
-        input.focus({preventScroll:true});
         const key=keysByCharacter.get(e.key.toUpperCase());
+        if (e.target !== input && key) {
+          e.preventDefault();
+          key.click();
+        }
         if(key) {
           key.classList.add('pressed');
           setTimeout(()=>key.classList.remove('pressed'),105);

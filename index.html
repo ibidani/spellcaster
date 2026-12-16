@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff8e8">
 <title>SpellCaster • Rocket Rally</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=keyboard1">
 </head>
 <body data-mode="grid">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -60,7 +60,7 @@
  </div>
  <form id="play" autocomplete="off">
   <div id="line">
-   <div id="entry"><input id="answer" aria-describedby="message" name="spelling" aria-label="Your spelling" autocomplete="off" spellcheck="false" inputmode="none" autocorrect="off" autocapitalize="off" maxlength="22" placeholder="Spell the word…"><button id="clear" type="button" aria-label="Clear word" title="Clear word" hidden>×</button></div>
+   <div id="entry"><input id="answer" aria-describedby="message" name="spelling" aria-label="Your spelling" autocomplete="off" spellcheck="false" inputmode="text" enterkeyhint="go" autocorrect="off" autocapitalize="off" maxlength="22" placeholder="Spell the word…"><button id="clear" type="button" aria-label="Clear word" title="Clear word" hidden>×</button></div>
    <button id="go" class="primary">Go! <svg><use href="#arrow"/></svg></button>
   </div>
   <div id="strategy">
@@ -84,6 +84,7 @@
   <p><b>Boost</b> before you submit for <b>+4</b> on a first try, or <b>+5</b> on a ★ word. You get two boosts per race. You keep the boost if you miss.</p>
   <p>After five words, the car farther ahead wins. A perfect race always wins!</p>
   <label class="speech"><input type="checkbox" id="slowVoice"> Slower speech</label>
+  <label class="speech"><input type="checkbox" id="nativeKeyboard"> Use device keyboard</label>
   <label class="motion"><input type="checkbox" id="motion"> Reduce motion</label>
   <small id="storage">Progress saves on this device. Space replays the word. Shift + Space reads the clue. Shift + Enter boosts. The camera switches views.</small>
  </div>
@@ -94,6 +95,6 @@
 <script src="engine.js"></script><script src="correction.js"></script>
 <script src="sound.js"></script><script src="scenery.js"></script><script src="karts.js"></script>
 <script src="vendor/three.min.js"></script><script src="models.js"></script><script src="courses.js"></script><script src="drive.js"></script>
-<script src="game.js?v=38b828e"></script>
+<script src="game.js?v=keyboard1"></script>
 </body>
 </html>

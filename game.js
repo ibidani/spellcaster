@@ -54,11 +54,21 @@
     save();
   };
   const native = $('nativeKeyboard');
-  native.checked = data.nativeKeyboard !== false;
-  input.inputMode = native.checked ? 'text' : 'none';
-  native.onchange = () => {
+  const builtIn = $('builtInKeyboard');
+  function applyKeyboard() {
+    const useNative = data.nativeKeyboard === true;
+    native.checked = useNative;
+    builtIn.checked = !useNative;
+    input.inputMode = useNative ? 'text' : 'none';
+    $('keys').hidden = useNative;
+    $('keyboardNote').textContent = useNative
+      ? 'Tap the answer box to use your device keyboard.'
+      : 'Use the letter buttons in the game.';
+  }
+  applyKeyboard();
+  native.onchange = builtIn.onchange = () => {
     data.nativeKeyboard = native.checked;
-    input.inputMode = native.checked ? 'text' : 'none';
+    applyKeyboard();
     save();
     fitKeyboard();
   };
@@ -69,6 +79,7 @@
     const open = native.checked && viewport && viewport.scale === 1 &&
       innerHeight - viewport.height > 100 && document.body.dataset.mode === 'race';
     document.body.classList.toggle('typing', !!open);
+    if (!open) document.body.style.removeProperty('--visible-height');
     if (open) document.body.style.setProperty('--visible-height', viewport.height + 'px');
     if (open && document.activeElement === input) {
       const rect = $('pit').getBoundingClientRect();
@@ -99,7 +110,8 @@
       $('tip').textContent = game.current.tip;
     }
     dialog.showModal();
-    $('close').focus();
+    $('close').focus({preventScroll:true});
+    dialog.scrollTop = 0;
   }
   $('about').onclick = () => { if (!moving) showDialog(false); };
   $('hint').onclick = () => { if (!moving) showDialog(true); };

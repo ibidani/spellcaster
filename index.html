@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-visual">
 <meta name="theme-color" content="#fff8e8">
 <title>SpellCaster • Rocket Rally</title>
-<link rel="stylesheet" href="style.css?v=tracks1">
+<link rel="stylesheet" href="style.css?v=keychoice1">
 </head>
 <body data-mode="grid">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,7 +23,7 @@
 <div class="tally"><svg aria-hidden="true"><use href="#cup"/></svg><span id="cups">0</span><span class="sr"> victories</span></div>
 <button class="round" id="camera" hidden aria-label="Chase camera" aria-pressed="false" title="Chase camera"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 10H9L12 6H20L23 10H29V26H3Z"/><circle cx="16" cy="17" r="5"/></svg></button>
 <button class="round" id="sound" aria-label="Sound effects" aria-pressed="true" title="Sound effects"><svg><use href="#music"/></svg></button>
-<button class="round" id="about" aria-label="How to play">?</button>
+<button class="round" id="about" aria-label="How to play and settings" title="How to play and settings">?</button>
 </header>
 <main>
 <section id="scene" aria-label="Race track">
@@ -60,7 +60,7 @@
  </div>
  <form id="play" autocomplete="off">
   <div id="line">
-   <div id="entry"><input id="answer" aria-describedby="message" name="spelling" aria-label="Your spelling" autocomplete="off" spellcheck="false" inputmode="text" enterkeyhint="go" autocorrect="off" autocapitalize="off" maxlength="22" placeholder="Spell the word…"><button id="clear" type="button" aria-label="Clear word" title="Clear word" hidden>×</button></div>
+   <div id="entry"><input id="answer" aria-describedby="message" name="spelling" aria-label="Your spelling" autocomplete="off" spellcheck="false" inputmode="none" enterkeyhint="go" autocorrect="off" autocapitalize="off" maxlength="22" placeholder="Spell the word…"><button id="clear" type="button" aria-label="Clear word" title="Clear word" hidden>×</button></div>
    <button id="go" class="primary">Go! <svg><use href="#arrow"/></svg></button>
   </div>
   <div id="strategy">
@@ -79,12 +79,17 @@
 <dialog aria-labelledby="dialogTitle">
  <h2 id="dialogTitle">How to race</h2>
  <div id="rules">
+  <fieldset id="keyboardChoice">
+   <legend>Keyboard</legend>
+   <label><input type="radio" name="keyboard" id="builtInKeyboard" checked> Built-in</label>
+   <label><input type="radio" name="keyboard" id="nativeKeyboard"> Native</label>
+  </fieldset>
+  <small id="keyboardNote">Use the letter buttons in the game.</small>
   <p>Hear each word, spell it, then hit <strong>Go!</strong> or Enter. Both cars move when you solve it. Tap the SpellCaster logo to switch tracks. Your race saves automatically. Tap a sentence to hear it with the word filled in.</p>
   <p><b>+3</b> for a first try. <b>+1</b> after a hint or a fix. You can edit your word right where it went wrong.</p>
   <p><b>Boost</b> before you submit for <b>+4</b> on a first try, or <b>+5</b> on a ★ word. You get two boosts per race. You keep the boost if you miss.</p>
   <p>After five words, the car farther ahead wins. A perfect race always wins!</p>
   <label class="speech"><input type="checkbox" id="slowVoice"> Slower speech</label>
-  <label class="speech"><input type="checkbox" id="nativeKeyboard"> Use device keyboard</label>
   <label class="motion"><input type="checkbox" id="motion"> Reduce motion</label>
   <small id="storage">Progress saves on this device. Space replays the word. Shift + Space reads the clue. Shift + Enter boosts. The camera switches views.</small>
  </div>
@@ -95,6 +100,6 @@
 <script src="engine.js?v=teen1"></script><script src="correction.js"></script>
 <script src="sound.js"></script><script src="scenery.js"></script><script src="karts.js"></script>
 <script src="vendor/three.min.js"></script><script src="models.js"></script><script src="courses.js"></script><script src="drive.js"></script>
-<script src="game.js?v=tracks1"></script>
+<script src="game.js?v=keychoice1"></script>
 </body>
 </html>

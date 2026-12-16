@@ -12,9 +12,14 @@
     ['Echo Ridge','Silent letters',[6,6,7,7,8]],
     ['Shift City','Endings',[8,9,9,10,12]],
     ['Fog Harbor','Tricky vowels',[8,8,9,10,11]],
-    ['Star Summit','Scholar',[10,11,12,13,14]]
+    ['Star Summit','Scholar',[10,11,12,13,14]],
+    ['Cipher Bay','Hidden sounds',[6,7,7,8,10]],
+    ['Flux Ridge','Word changes',[7,8,9,10,11]],
+    ['Atlas City','Academic words',[8,9,10,11,12]],
+    ['Helix Port','Ancient roots',[8,9,10,12,13]],
+    ['Apex Peak','Mastery',[9,11,13,15,17]]
   ]) {
-    tracks.push({name,level,lengths,stage:tracks.length+1,min:5,max:16,pace:[2,3,3,2,4]});
+    tracks.push({name,level,lengths,stage:tracks.length+1,min:5,max:18,pace:[2,3,3,2,4]});
   }
   const GAP = 20;
   const empty = () => ({laps:0, trophies:[], best:[], history:{}, track:0, race:null});

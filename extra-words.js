@@ -3203,5 +3203,1541 @@ globalThis.EXTRA_WORDS = [
     "tip": "Start with accom. Finish with modation.",
     "tag": "Ending in ion",
     "stage": 8
+  },
+  {
+    "word": "occurred",
+    "parts": [
+      "oc",
+      "cur",
+      "red"
+    ],
+    "tag": "Doubling before endings",
+    "stage": 10,
+    "clue": "The power cut ___ during dinner.",
+    "tip": "Double both c and r before ed."
+  },
+  {
+    "word": "preferred",
+    "parts": [
+      "pre",
+      "fer",
+      "red"
+    ],
+    "tag": "Doubling before endings",
+    "stage": 10,
+    "clue": "She ___ the original film.",
+    "tip": "Double r before ed."
+  },
+  {
+    "word": "admitting",
+    "parts": [
+      "ad",
+      "mit",
+      "ting"
+    ],
+    "tag": "Doubling before endings",
+    "stage": 10,
+    "clue": "He was ___ his mistake.",
+    "tip": "Double the last t before ing."
+  },
+  {
+    "word": "commitment",
+    "parts": [
+      "com",
+      "mit",
+      "ment"
+    ],
+    "tag": "Doubling before endings",
+    "stage": 10,
+    "clue": "Joining the team takes ___.",
+    "tip": "Double m but keep one t before ment."
+  },
+  {
+    "word": "controlling",
+    "parts": [
+      "con",
+      "trol",
+      "ling"
+    ],
+    "tag": "Doubling before endings",
+    "stage": 10,
+    "clue": "Who is ___ the drone?",
+    "tip": "Double the final l before ing."
+  },
+  {
+    "word": "argument",
+    "parts": [
+      "ar",
+      "gu",
+      "ment"
+    ],
+    "tag": "Changing endings",
+    "stage": 10,
+    "clue": "The author made a strong ___ for recycling.",
+    "tip": "Drop the e from argue before ment."
+  },
+  {
+    "word": "truly",
+    "parts": [
+      "tru",
+      "ly"
+    ],
+    "tag": "Changing endings",
+    "stage": 10,
+    "clue": "I was ___ amazed by the ending.",
+    "tip": "Drop the e from true before ly."
+  },
+  {
+    "word": "noticeable",
+    "parts": [
+      "no",
+      "tice",
+      "able"
+    ],
+    "tag": "Changing endings",
+    "stage": 10,
+    "clue": "The difference was barely ___.",
+    "tip": "Keep the e so c stays soft."
+  },
+  {
+    "word": "changeable",
+    "parts": [
+      "change",
+      "able"
+    ],
+    "tag": "Changing endings",
+    "stage": 10,
+    "clue": "Spring weather can be very ___.",
+    "tip": "Keep the e in change before able."
+  },
+  {
+    "word": "reliable",
+    "parts": [
+      "re",
+      "li",
+      "able"
+    ],
+    "tag": "Changing endings",
+    "stage": 10,
+    "clue": "We need a ___ source of information.",
+    "tip": "Change the y in rely to i."
+  },
+  {
+    "word": "theories",
+    "parts": [
+      "the",
+      "or",
+      "ies"
+    ],
+    "tag": "Plural changes",
+    "stage": 10,
+    "clue": "The scientists tested two competing ___.",
+    "tip": "Change the y in theory to ies."
+  },
+  {
+    "word": "activities",
+    "parts": [
+      "ac",
+      "tiv",
+      "i",
+      "ties"
+    ],
+    "tag": "Plural changes",
+    "stage": 10,
+    "clue": "Which after-school ___ did you choose?",
+    "tip": "Replace the final y with ies."
+  },
+  {
+    "word": "shelves",
+    "parts": [
+      "shel",
+      "ves"
+    ],
+    "tag": "Plural changes",
+    "stage": 10,
+    "clue": "The library added more ___ for books.",
+    "tip": "Change the f in shelf to ves."
+  },
+  {
+    "word": "volcanoes",
+    "parts": [
+      "vol",
+      "ca",
+      "noes"
+    ],
+    "tag": "Plural changes",
+    "stage": 10,
+    "clue": "Several active ___ form this island chain.",
+    "tip": "Add es after the final o."
+  },
+  {
+    "word": "echoes",
+    "parts": [
+      "ech",
+      "oes"
+    ],
+    "tag": "Plural changes",
+    "stage": 10,
+    "clue": "Our voices came back as ___ in the cave.",
+    "tip": "Keep ch together and add es."
+  },
+  {
+    "word": "permission",
+    "parts": [
+      "per",
+      "mis",
+      "sion"
+    ],
+    "tag": "Suffixes",
+    "stage": 10,
+    "clue": "We need ___ to enter the lab.",
+    "tip": "Write double s before ion."
+  },
+  {
+    "word": "decision",
+    "parts": [
+      "de",
+      "ci",
+      "sion"
+    ],
+    "tag": "Suffixes",
+    "stage": 10,
+    "clue": "The judges announced their final ___.",
+    "tip": "Use one s in sion."
+  },
+  {
+    "word": "expansion",
+    "parts": [
+      "ex",
+      "pan",
+      "sion"
+    ],
+    "tag": "Suffixes",
+    "stage": 10,
+    "clue": "Heat causes the ___ of most metals.",
+    "tip": "Use sion after n."
+  },
+  {
+    "word": "discussion",
+    "parts": [
+      "dis",
+      "cus",
+      "sion"
+    ],
+    "tag": "Suffixes",
+    "stage": 10,
+    "clue": "The novel sparked a lively ___.",
+    "tip": "Keep both s letters in discuss."
+  },
+  {
+    "word": "confusion",
+    "parts": [
+      "con",
+      "fu",
+      "sion"
+    ],
+    "tag": "Suffixes",
+    "stage": 10,
+    "clue": "Two similar names caused ___ in class.",
+    "tip": "Drop the e from confuse before ion."
+  },
+  {
+    "word": "illegal",
+    "parts": [
+      "il",
+      "le",
+      "gal"
+    ],
+    "tag": "Negative prefixes",
+    "stage": 10,
+    "clue": "It is ___ to drive without a license.",
+    "tip": "Join il and legal with two l letters."
+  },
+  {
+    "word": "irregular",
+    "parts": [
+      "ir",
+      "reg",
+      "u",
+      "lar"
+    ],
+    "tag": "Negative prefixes",
+    "stage": 10,
+    "clue": "The shape had ___ sides.",
+    "tip": "Join ir and regular with two r letters."
+  },
+  {
+    "word": "immature",
+    "parts": [
+      "im",
+      "ma",
+      "ture"
+    ],
+    "tag": "Negative prefixes",
+    "stage": 10,
+    "clue": "The fruit was still ___ and green.",
+    "tip": "Join im and mature with two m letters."
+  },
+  {
+    "word": "inaccurate",
+    "parts": [
+      "in",
+      "ac",
+      "cu",
+      "rate"
+    ],
+    "tag": "Negative prefixes",
+    "stage": 10,
+    "clue": "The old map was ___.",
+    "tip": "Add in and keep both c letters."
+  },
+  {
+    "word": "disappear",
+    "parts": [
+      "dis",
+      "ap",
+      "pear"
+    ],
+    "tag": "Negative prefixes",
+    "stage": 10,
+    "clue": "We watched the sun ___ behind a cloud.",
+    "tip": "One s comes before the double p."
+  },
+  {
+    "word": "privilege",
+    "parts": [
+      "priv",
+      "i",
+      "lege"
+    ],
+    "tag": "Unstressed vowels",
+    "stage": 11,
+    "clue": "Visiting the observatory was a rare ___.",
+    "tip": "Use i twice and end with lege."
+  },
+  {
+    "word": "parliament",
+    "parts": [
+      "par",
+      "lia",
+      "ment"
+    ],
+    "tag": "Unstressed vowels",
+    "stage": 11,
+    "clue": "The elected ___ debated the new law.",
+    "tip": "Write lia after par and finish with ment."
+  },
+  {
+    "word": "congress",
+    "parts": [
+      "con",
+      "gress"
+    ],
+    "tag": "Unstressed vowels",
+    "stage": 11,
+    "clue": "The national ___ voted on the bill.",
+    "tip": "Use double s at the end."
+  },
+  {
+    "word": "government",
+    "parts": [
+      "gov",
+      "ern",
+      "ment"
+    ],
+    "tag": "Unstressed vowels",
+    "stage": 11,
+    "clue": "The local ___ runs the public parks.",
+    "tip": "Keep the n in govern before ment."
+  },
+  {
+    "word": "independent",
+    "parts": [
+      "in",
+      "de",
+      "pen",
+      "dent"
+    ],
+    "tag": "Unstressed vowels",
+    "stage": 11,
+    "clue": "The robot can make ___ decisions.",
+    "tip": "Finish with dent and keep three e letters."
+  },
+  {
+    "word": "confidence",
+    "parts": [
+      "con",
+      "fi",
+      "dence"
+    ],
+    "tag": "Similar endings",
+    "stage": 11,
+    "clue": "Practice gave me ___ on stage.",
+    "tip": "Confident changes to confidence with ence."
+  },
+  {
+    "word": "perseverance",
+    "parts": [
+      "per",
+      "se",
+      "ver",
+      "ance"
+    ],
+    "tag": "Similar endings",
+    "stage": 11,
+    "clue": "Finishing the marathon took ___.",
+    "tip": "Use ance after persever."
+  },
+  {
+    "word": "maintenance",
+    "parts": [
+      "main",
+      "ten",
+      "ance"
+    ],
+    "tag": "Similar endings",
+    "stage": 11,
+    "clue": "The lift is closed for ___.",
+    "tip": "Use ten in the middle and ance at the end."
+  },
+  {
+    "word": "existence",
+    "parts": [
+      "ex",
+      "ist",
+      "ence"
+    ],
+    "tag": "Similar endings",
+    "stage": 11,
+    "clue": "Fossils prove the ___ of ancient life.",
+    "tip": "Add ence to exist."
+  },
+  {
+    "word": "significance",
+    "parts": [
+      "sig",
+      "ni",
+      "fi",
+      "cance"
+    ],
+    "tag": "Similar endings",
+    "stage": 11,
+    "clue": "What is the historical ___ of this site?",
+    "tip": "Use i three times before cance."
+  },
+  {
+    "word": "committee",
+    "parts": [
+      "com",
+      "mit",
+      "tee"
+    ],
+    "tag": "Double consonants",
+    "stage": 11,
+    "clue": "A student ___ planned the festival.",
+    "tip": "Double the m, the t and the e."
+  },
+  {
+    "word": "assistant",
+    "parts": [
+      "as",
+      "sist",
+      "ant"
+    ],
+    "tag": "Double consonants",
+    "stage": 11,
+    "clue": "The lab ___ handed us safety glasses.",
+    "tip": "Keep assist and add ant."
+  },
+  {
+    "word": "aggressive",
+    "parts": [
+      "ag",
+      "gres",
+      "sive"
+    ],
+    "tag": "Double consonants",
+    "stage": 11,
+    "clue": "The team tried an ___ defense.",
+    "tip": "Double the g and the s."
+  },
+  {
+    "word": "occasional",
+    "parts": [
+      "oc",
+      "ca",
+      "sion",
+      "al"
+    ],
+    "tag": "Double consonants",
+    "stage": 11,
+    "clue": "An ___ gust shook the windows.",
+    "tip": "Two c letters but just one s."
+  },
+  {
+    "word": "recommend",
+    "parts": [
+      "rec",
+      "om",
+      "mend"
+    ],
+    "tag": "Double consonants",
+    "stage": 11,
+    "clue": "Which novel would you ___ to a friend?",
+    "tip": "One c comes before two m letters."
+  },
+  {
+    "word": "literature",
+    "parts": [
+      "lit",
+      "er",
+      "a",
+      "ture"
+    ],
+    "tag": "Academic language",
+    "stage": 11,
+    "clue": "We read poetry in ___ class.",
+    "tip": "Use one t in lit and another in ture."
+  },
+  {
+    "word": "perspective",
+    "parts": [
+      "per",
+      "spec",
+      "tive"
+    ],
+    "tag": "Academic language",
+    "stage": 11,
+    "clue": "The story is told from a child's ___.",
+    "tip": "Find spect between per and ive."
+  },
+  {
+    "word": "character",
+    "parts": [
+      "char",
+      "ac",
+      "ter"
+    ],
+    "tag": "Academic language",
+    "stage": 11,
+    "clue": "The main ___ narrates the story.",
+    "tip": "Start with ch even though it sounds like k."
+  },
+  {
+    "word": "analysis",
+    "parts": [
+      "anal",
+      "y",
+      "sis"
+    ],
+    "tag": "Academic language",
+    "stage": 11,
+    "clue": "Her ___ of the poem revealed a hidden theme.",
+    "tip": "Use y in the middle and end with sis."
+  },
+  {
+    "word": "consequence",
+    "parts": [
+      "con",
+      "se",
+      "quence"
+    ],
+    "tag": "Academic language",
+    "stage": 11,
+    "clue": "Missing the bus was a ___ of leaving late.",
+    "tip": "Finish with quence."
+  },
+  {
+    "word": "knowledge",
+    "parts": [
+      "know",
+      "ledge"
+    ],
+    "tag": "Silent sounds",
+    "stage": 11,
+    "clue": "The quiz tested our ___ of history.",
+    "tip": "Begin with know and end with ledge."
+  },
+  {
+    "word": "conscience",
+    "parts": [
+      "con",
+      "science"
+    ],
+    "tag": "Silent sounds",
+    "stage": 11,
+    "clue": "My ___ told me to return the wallet.",
+    "tip": "Join con and science."
+  },
+  {
+    "word": "descendant",
+    "parts": [
+      "de",
+      "scen",
+      "dant"
+    ],
+    "tag": "Silent sounds",
+    "stage": 11,
+    "clue": "She is a ___ of the town founder.",
+    "tip": "Keep sc together and use ant."
+  },
+  {
+    "word": "indictment",
+    "parts": [
+      "in",
+      "dict",
+      "ment"
+    ],
+    "tag": "Silent sounds",
+    "stage": 11,
+    "clue": "The court issued a formal ___.",
+    "tip": "The c in dict is silent."
+  },
+  {
+    "word": "mortgage",
+    "parts": [
+      "mort",
+      "gage"
+    ],
+    "tag": "Silent sounds",
+    "stage": 11,
+    "clue": "They took out a ___ to buy a house.",
+    "tip": "Keep the silent t after mor."
+  },
+  {
+    "word": "hypothesis",
+    "parts": [
+      "hypo",
+      "thesis"
+    ],
+    "tag": "Greek roots",
+    "stage": 12,
+    "clue": "We tested our ___ by collecting data.",
+    "tip": "Start with hypo and add thesis."
+  },
+  {
+    "word": "photography",
+    "parts": [
+      "pho",
+      "tog",
+      "ra",
+      "phy"
+    ],
+    "tag": "Greek spellings",
+    "stage": 12,
+    "clue": "She studied ___ to take better portraits.",
+    "tip": "Both f sounds use ph."
+  },
+  {
+    "word": "philosophy",
+    "parts": [
+      "phi",
+      "los",
+      "o",
+      "phy"
+    ],
+    "tag": "Greek spellings",
+    "stage": 12,
+    "clue": "In ___ class we explored the meaning of truth.",
+    "tip": "Use ph at the start and again before the final y."
+  },
+  {
+    "word": "physical",
+    "parts": [
+      "phys",
+      "i",
+      "cal"
+    ],
+    "tag": "Greek spellings",
+    "stage": 12,
+    "clue": "Melting ice is a ___ change.",
+    "tip": "Start with phy and finish with ical."
+  },
+  {
+    "word": "hemisphere",
+    "parts": [
+      "hem",
+      "i",
+      "sphere"
+    ],
+    "tag": "Greek spellings",
+    "stage": 12,
+    "clue": "Australia lies in the Southern ___.",
+    "tip": "Join hemi meaning half with sphere."
+  },
+  {
+    "word": "technology",
+    "parts": [
+      "tech",
+      "nol",
+      "o",
+      "gy"
+    ],
+    "tag": "Greek ch",
+    "stage": 12,
+    "clue": "New ___ helps us explore the ocean floor.",
+    "tip": "Use ch for the k sound after te."
+  },
+  {
+    "word": "architect",
+    "parts": [
+      "ar",
+      "chi",
+      "tect"
+    ],
+    "tag": "Greek ch",
+    "stage": 12,
+    "clue": "An ___ drew the plans for the museum.",
+    "tip": "Use chi after ar and end with tect."
+  },
+  {
+    "word": "chemistry",
+    "parts": [
+      "chem",
+      "is",
+      "try"
+    ],
+    "tag": "Greek ch",
+    "stage": 12,
+    "clue": "We studied reactions between acids and bases in ___.",
+    "tip": "Use ch for the first k sound."
+  },
+  {
+    "word": "chronology",
+    "parts": [
+      "chro",
+      "nol",
+      "o",
+      "gy"
+    ],
+    "tag": "Greek ch",
+    "stage": 12,
+    "clue": "The timeline shows the ___ of the events.",
+    "tip": "Start with chr and use three o letters."
+  },
+  {
+    "word": "orchestra",
+    "parts": [
+      "or",
+      "ches",
+      "tra"
+    ],
+    "tag": "Greek ch",
+    "stage": 12,
+    "clue": "The ___ tuned its instruments before the concert.",
+    "tip": "Use ch between or and estra."
+  },
+  {
+    "word": "psychology",
+    "parts": [
+      "psy",
+      "chol",
+      "o",
+      "gy"
+    ],
+    "tag": "Greek roots",
+    "stage": 12,
+    "clue": "The study of mind and behavior is ___.",
+    "tip": "Start with silent p and use ch for k."
+  },
+  {
+    "word": "geometry",
+    "parts": [
+      "ge",
+      "om",
+      "e",
+      "try"
+    ],
+    "tag": "Greek roots",
+    "stage": 12,
+    "clue": "We measured angles in ___ class.",
+    "tip": "Find geo meaning earth before metry."
+  },
+  {
+    "word": "symmetry",
+    "parts": [
+      "sym",
+      "me",
+      "try"
+    ],
+    "tag": "Greek roots",
+    "stage": 12,
+    "clue": "A butterfly shows mirror ___ in its wings.",
+    "tip": "Use y twice and double m."
+  },
+  {
+    "word": "diameter",
+    "parts": [
+      "di",
+      "am",
+      "e",
+      "ter"
+    ],
+    "tag": "Greek roots",
+    "stage": 12,
+    "clue": "A circle's ___ is twice its radius.",
+    "tip": "Start with dia and finish with meter."
+  },
+  {
+    "word": "biology",
+    "parts": [
+      "bi",
+      "ol",
+      "o",
+      "gy"
+    ],
+    "tag": "Greek roots",
+    "stage": 12,
+    "clue": "We examined plant cells in ___ class.",
+    "tip": "Join bio meaning life with logy."
+  },
+  {
+    "word": "equilibrium",
+    "parts": [
+      "e",
+      "qui",
+      "lib",
+      "ri",
+      "um"
+    ],
+    "tag": "Latin roots",
+    "stage": 12,
+    "clue": "The two forces were in perfect ___.",
+    "tip": "Start with equi and end with ium."
+  },
+  {
+    "word": "perpendicular",
+    "parts": [
+      "per",
+      "pen",
+      "dic",
+      "u",
+      "lar"
+    ],
+    "tag": "Latin roots",
+    "stage": 12,
+    "clue": "Two ___ lines meet at a right angle.",
+    "tip": "Join per, pen and dic, then add ular."
+  },
+  {
+    "word": "circumference",
+    "parts": [
+      "cir",
+      "cum",
+      "fer",
+      "ence"
+    ],
+    "tag": "Latin roots",
+    "stage": 12,
+    "clue": "We measured the ___ of a circle with string.",
+    "tip": "Join circum and fer before ence."
+  },
+  {
+    "word": "translucent",
+    "parts": [
+      "trans",
+      "lu",
+      "cent"
+    ],
+    "tag": "Latin roots",
+    "stage": 12,
+    "clue": "Frosted glass is ___ because some light passes through.",
+    "tip": "Keep the s in trans and use cent at the end."
+  },
+  {
+    "word": "magnitude",
+    "parts": [
+      "mag",
+      "ni",
+      "tude"
+    ],
+    "tag": "Latin roots",
+    "stage": 12,
+    "clue": "The scientist measured the ___ of the earthquake.",
+    "tip": "Use gn in the middle and end with tude."
+  },
+  {
+    "word": "biodiversity",
+    "parts": [
+      "bio",
+      "di",
+      "ver",
+      "si",
+      "ty"
+    ],
+    "tag": "Scientific vocabulary",
+    "stage": 12,
+    "clue": "A rainforest has rich ___ with many species.",
+    "tip": "Join bio and diversity."
+  },
+  {
+    "word": "metabolism",
+    "parts": [
+      "me",
+      "tab",
+      "o",
+      "lism"
+    ],
+    "tag": "Scientific vocabulary",
+    "stage": 12,
+    "clue": "The chemical processes in a cell form its ___.",
+    "tip": "Use one b and finish with ism."
+  },
+  {
+    "word": "chlorophyll",
+    "parts": [
+      "chlo",
+      "ro",
+      "phyll"
+    ],
+    "tag": "Scientific vocabulary",
+    "stage": 12,
+    "clue": "The green pigment in leaves is ___.",
+    "tip": "Start with chl and finish with phyll."
+  },
+  {
+    "word": "mitochondria",
+    "parts": [
+      "mi",
+      "to",
+      "chon",
+      "dri",
+      "a"
+    ],
+    "tag": "Scientific vocabulary",
+    "stage": 12,
+    "clue": "These cell structures release energy and are called ___.",
+    "tip": "Use ch for k and end with dria."
+  },
+  {
+    "word": "ecosystem",
+    "parts": [
+      "eco",
+      "sys",
+      "tem"
+    ],
+    "tag": "Scientific vocabulary",
+    "stage": 12,
+    "clue": "Every organism plays a role in its ___.",
+    "tip": "Join eco and system with a y in system."
+  },
+  {
+    "word": "accessibility",
+    "parts": [
+      "ac",
+      "ces",
+      "si",
+      "bil",
+      "i",
+      "ty"
+    ],
+    "tag": "Multiple doubles",
+    "stage": 13,
+    "clue": "The new ramp improved ___ for wheelchair users.",
+    "tip": "Double the c and the s before ibility."
+  },
+  {
+    "word": "unnecessary",
+    "parts": [
+      "un",
+      "nec",
+      "es",
+      "sar",
+      "y"
+    ],
+    "tag": "Multiple doubles",
+    "stage": 13,
+    "clue": "The extra step was ___.",
+    "tip": "Join un and necessary with two n letters. Use one c and two s letters."
+  },
+  {
+    "word": "occurrence",
+    "parts": [
+      "oc",
+      "cur",
+      "rence"
+    ],
+    "tag": "Multiple doubles",
+    "stage": 13,
+    "clue": "A lunar eclipse is a rare ___.",
+    "tip": "Double c and r and finish with ence."
+  },
+  {
+    "word": "embarrassment",
+    "parts": [
+      "em",
+      "bar",
+      "rass",
+      "ment"
+    ],
+    "tag": "Multiple doubles",
+    "stage": 13,
+    "clue": "I felt a rush of ___ when I forgot my lines.",
+    "tip": "Double both r and s before ment."
+  },
+  {
+    "word": "possession",
+    "parts": [
+      "pos",
+      "ses",
+      "sion"
+    ],
+    "tag": "Multiple doubles",
+    "stage": 13,
+    "clue": "The team gained ___ of the ball.",
+    "tip": "Write two pairs of s letters."
+  },
+  {
+    "word": "entrepreneur",
+    "parts": [
+      "entre",
+      "pre",
+      "neur"
+    ],
+    "tag": "Borrowed spellings",
+    "stage": 13,
+    "clue": "An ___ started a company to recycle shoes.",
+    "tip": "Start with entre and finish with neur."
+  },
+  {
+    "word": "reservoir",
+    "parts": [
+      "res",
+      "er",
+      "voir"
+    ],
+    "tag": "Borrowed spellings",
+    "stage": 13,
+    "clue": "The ___ stores drinking water for the city.",
+    "tip": "Finish with the French spelling voir."
+  },
+  {
+    "word": "silhouette",
+    "parts": [
+      "sil",
+      "hou",
+      "ette"
+    ],
+    "tag": "Borrowed spellings",
+    "stage": 13,
+    "clue": "The sunset turned the tree into a dark ___.",
+    "tip": "Keep the silent h and finish with ette."
+  },
+  {
+    "word": "renaissance",
+    "parts": [
+      "ren",
+      "ais",
+      "sance"
+    ],
+    "tag": "Borrowed spellings",
+    "stage": 13,
+    "clue": "The town enjoyed a cultural ___ as new theaters opened.",
+    "tip": "Use ai before double s and end with ance."
+  },
+  {
+    "word": "miscellaneous",
+    "parts": [
+      "mis",
+      "cel",
+      "la",
+      "ne",
+      "ous"
+    ],
+    "tag": "Borrowed spellings",
+    "stage": 13,
+    "clue": "We put the ___ spare parts in one drawer.",
+    "tip": "Use sc then double l and finish with eous."
+  },
+  {
+    "word": "pneumonia",
+    "parts": [
+      "pneu",
+      "mo",
+      "nia"
+    ],
+    "tag": "Unusual consonants",
+    "stage": 13,
+    "clue": "The doctor diagnosed a lung infection called ___.",
+    "tip": "Start with a silent p and keep eu together."
+  },
+  {
+    "word": "mnemonic",
+    "parts": [
+      "mne",
+      "mon",
+      "ic"
+    ],
+    "tag": "Unusual consonants",
+    "stage": 13,
+    "clue": "A rhyme can be a useful ___ for remembering facts.",
+    "tip": "Start with a silent m before n."
+  },
+  {
+    "word": "conscientious",
+    "parts": [
+      "con",
+      "sci",
+      "en",
+      "tious"
+    ],
+    "tag": "Unusual consonants",
+    "stage": 13,
+    "clue": "The ___ editor checked every detail twice.",
+    "tip": "Keep sci together and finish with tious."
+  },
+  {
+    "word": "susceptible",
+    "parts": [
+      "sus",
+      "cep",
+      "ti",
+      "ble"
+    ],
+    "tag": "Unusual consonants",
+    "stage": 13,
+    "clue": "Young plants are ___ to frost.",
+    "tip": "Use sc before e and finish with ible."
+  },
+  {
+    "word": "indispensable",
+    "parts": [
+      "in",
+      "dis",
+      "pen",
+      "sa",
+      "ble"
+    ],
+    "tag": "Unusual consonants",
+    "stage": 13,
+    "clue": "A compass was ___ on our long hike.",
+    "tip": "Keep the s after pen and use able."
+  },
+  {
+    "word": "misinterpretation",
+    "parts": [
+      "mis",
+      "in",
+      "ter",
+      "pre",
+      "ta",
+      "tion"
+    ],
+    "tag": "Layered endings",
+    "stage": 13,
+    "clue": "A ___ of the rules led to the wrong score.",
+    "tip": "Join mis and interpretation. Finish with tation."
+  },
+  {
+    "word": "disproportionate",
+    "parts": [
+      "dis",
+      "pro",
+      "por",
+      "tion",
+      "ate"
+    ],
+    "tag": "Layered endings",
+    "stage": 13,
+    "clue": "The tiny error caused a ___ amount of trouble.",
+    "tip": "Keep proportion between dis and ate."
+  },
+  {
+    "word": "incomprehensible",
+    "parts": [
+      "in",
+      "com",
+      "pre",
+      "hen",
+      "si",
+      "ble"
+    ],
+    "tag": "Layered endings",
+    "stage": 13,
+    "clue": "The coded message was ___ without the key.",
+    "tip": "Start with in and finish with sible."
+  },
+  {
+    "word": "characteristic",
+    "parts": [
+      "char",
+      "ac",
+      "ter",
+      "is",
+      "tic"
+    ],
+    "tag": "Layered endings",
+    "stage": 13,
+    "clue": "A long neck is a ___ of a giraffe.",
+    "tip": "Keep character whole before istic."
+  },
+  {
+    "word": "simultaneously",
+    "parts": [
+      "sim",
+      "ul",
+      "ta",
+      "ne",
+      "ous",
+      "ly"
+    ],
+    "tag": "Layered endings",
+    "stage": 13,
+    "clue": "Both runners crossed the line ___.",
+    "tip": "Finish with neous before adding ly."
+  },
+  {
+    "word": "pronunciation",
+    "parts": [
+      "pro",
+      "nun",
+      "ci",
+      "a",
+      "tion"
+    ],
+    "tag": "Precision spelling",
+    "stage": 13,
+    "clue": "The dictionary gives the ___ of each word.",
+    "tip": "Write nun instead of noun in the middle."
+  },
+  {
+    "word": "questionnaire",
+    "parts": [
+      "ques",
+      "tion",
+      "naire"
+    ],
+    "tag": "Precision spelling",
+    "stage": 13,
+    "clue": "We completed a ___ about school lunches.",
+    "tip": "Keep question and add naire to make double n."
+  },
+  {
+    "word": "exaggeration",
+    "parts": [
+      "ex",
+      "ag",
+      "ger",
+      "a",
+      "tion"
+    ],
+    "tag": "Precision spelling",
+    "stage": 13,
+    "clue": "Saying I waited a century was an ___.",
+    "tip": "Use one x and double g."
+  },
+  {
+    "word": "parallelogram",
+    "parts": [
+      "par",
+      "al",
+      "lel",
+      "o",
+      "gram"
+    ],
+    "tag": "Precision spelling",
+    "stage": 13,
+    "clue": "A ___ has two pairs of parallel sides.",
+    "tip": "Keep the double l in parallel before ogram."
+  },
+  {
+    "word": "interdisciplinary",
+    "parts": [
+      "in",
+      "ter",
+      "dis",
+      "ci",
+      "pli",
+      "nary"
+    ],
+    "tag": "Precision spelling",
+    "stage": 13,
+    "clue": "The ___ project combined art and physics.",
+    "tip": "Join inter and disciplinary. Keep sc together."
+  },
+  {
+    "word": "doubtful",
+    "parts": [
+      "doubt",
+      "ful"
+    ],
+    "tag": "Silent letters",
+    "stage": 9,
+    "clue": "I was ___ that the old engine would start.",
+    "tip": "Keep the silent b in doubt."
+  },
+  {
+    "word": "solemn",
+    "parts": [
+      "sole",
+      "mn"
+    ],
+    "tag": "Silent letters",
+    "stage": 9,
+    "clue": "We made a ___ promise to protect the forest.",
+    "tip": "The final n is silent."
+  },
+  {
+    "word": "autumn",
+    "parts": [
+      "au",
+      "tumn"
+    ],
+    "tag": "Silent letters",
+    "stage": 9,
+    "clue": "The leaves turn red in ___.",
+    "tip": "Write mn at the end."
+  },
+  {
+    "word": "design",
+    "parts": [
+      "de",
+      "sign"
+    ],
+    "tag": "Silent letters",
+    "stage": 9,
+    "clue": "We drew a ___ for a solar car.",
+    "tip": "Think of signal to find the silent g."
+  },
+  {
+    "word": "subtle",
+    "parts": [
+      "sub",
+      "tle"
+    ],
+    "tag": "Silent letters",
+    "stage": 9,
+    "clue": "Only a ___ change in color gave it away.",
+    "tip": "A silent b comes before t."
+  },
+  {
+    "word": "receive",
+    "parts": [
+      "re",
+      "ceive"
+    ],
+    "tag": "Vowel order",
+    "stage": 9,
+    "clue": "Did you ___ my invitation?",
+    "tip": "After c, write ei here."
+  },
+  {
+    "word": "believe",
+    "parts": [
+      "be",
+      "lieve"
+    ],
+    "tag": "Vowel order",
+    "stage": 9,
+    "clue": "I could hardly ___ my eyes.",
+    "tip": "The long e sound uses ie."
+  },
+  {
+    "word": "achieve",
+    "parts": [
+      "ach",
+      "ieve"
+    ],
+    "tag": "Vowel order",
+    "stage": 9,
+    "clue": "Hard work helped us ___ our goal.",
+    "tip": "After ch, write ieve."
+  },
+  {
+    "word": "foreign",
+    "parts": [
+      "for",
+      "eign"
+    ],
+    "tag": "Vowel order",
+    "stage": 9,
+    "clue": "She can speak three ___ languages.",
+    "tip": "Write ei and keep the silent g."
+  },
+  {
+    "word": "leisure",
+    "parts": [
+      "lei",
+      "sure"
+    ],
+    "tag": "Vowel order",
+    "stage": 9,
+    "clue": "I spend my ___ time drawing comics.",
+    "tip": "Start with lei and end with sure."
+  },
+  {
+    "word": "succeed",
+    "parts": [
+      "suc",
+      "ceed"
+    ],
+    "tag": "Double consonants",
+    "stage": 9,
+    "clue": "Our plan might ___ on the second try.",
+    "tip": "Double the c and the e."
+  },
+  {
+    "word": "approach",
+    "parts": [
+      "ap",
+      "proach"
+    ],
+    "tag": "Double consonants",
+    "stage": 9,
+    "clue": "We tested a new ___ to the problem.",
+    "tip": "Double p and use oa before ch."
+  },
+  {
+    "word": "sufficient",
+    "parts": [
+      "suf",
+      "fi",
+      "cient"
+    ],
+    "tag": "Double consonants",
+    "stage": 9,
+    "clue": "We had ___ time to finish the project.",
+    "tip": "Double f and end with cient."
+  },
+  {
+    "word": "parallel",
+    "parts": [
+      "par",
+      "al",
+      "lel"
+    ],
+    "tag": "Double consonants",
+    "stage": 9,
+    "clue": "The two tracks run ___ to each other.",
+    "tip": "One r, then two l letters together and one more at the end."
+  },
+  {
+    "word": "accurate",
+    "parts": [
+      "ac",
+      "cu",
+      "rate"
+    ],
+    "tag": "Double consonants",
+    "stage": 9,
+    "clue": "The measurements were ___ to one millimeter.",
+    "tip": "Use two c letters, then u before rate."
+  },
+  {
+    "word": "altogether",
+    "parts": [
+      "al",
+      "to",
+      "geth",
+      "er"
+    ],
+    "tag": "Everyday spelling",
+    "stage": 9,
+    "clue": "The tickets cost thirty dollars ___.",
+    "tip": "Write one l and keep together intact."
+  },
+  {
+    "word": "although",
+    "parts": [
+      "al",
+      "though"
+    ],
+    "tag": "Everyday spelling",
+    "stage": 9,
+    "clue": "We kept hiking ___ it was raining.",
+    "tip": "Use one l and keep though whole."
+  },
+  {
+    "word": "thorough",
+    "parts": [
+      "thor",
+      "ough"
+    ],
+    "tag": "Everyday spelling",
+    "stage": 9,
+    "clue": "We made a ___ search of the room.",
+    "tip": "Use or before ough."
+  },
+  {
+    "word": "strength",
+    "parts": [
+      "str",
+      "eng",
+      "th"
+    ],
+    "tag": "Everyday spelling",
+    "stage": 9,
+    "clue": "It took all my ___ to lift the box.",
+    "tip": "Keep the g between n and th."
+  },
+  {
+    "word": "boundary",
+    "parts": [
+      "bound",
+      "a",
+      "ry"
+    ],
+    "tag": "Everyday spelling",
+    "stage": 9,
+    "clue": "A fence marks the ___ of the park.",
+    "tip": "Keep the a before ry."
+  },
+  {
+    "word": "purpose",
+    "parts": [
+      "pur",
+      "pose"
+    ],
+    "tag": "School vocabulary",
+    "stage": 9,
+    "clue": "What is the ___ of this tool?",
+    "tip": "Use ur and finish with pose."
+  },
+  {
+    "word": "strategy",
+    "parts": [
+      "strat",
+      "e",
+      "gy"
+    ],
+    "tag": "School vocabulary",
+    "stage": 9,
+    "clue": "Our team developed a new ___ for the final match.",
+    "tip": "Use a single t and finish with egy."
+  },
+  {
+    "word": "evidence",
+    "parts": [
+      "evi",
+      "dence"
+    ],
+    "tag": "School vocabulary",
+    "stage": 9,
+    "clue": "The detective looked for ___.",
+    "tip": "Finish with ence."
+  },
+  {
+    "word": "summary",
+    "parts": [
+      "sum",
+      "ma",
+      "ry"
+    ],
+    "tag": "School vocabulary",
+    "stage": 9,
+    "clue": "Write a short ___ of the article.",
+    "tip": "Double m and use ary."
+  },
+  {
+    "word": "opinion",
+    "parts": [
+      "o",
+      "pin",
+      "ion"
+    ],
+    "tag": "School vocabulary",
+    "stage": 9,
+    "clue": "In my ___ the sequel was better.",
+    "tip": "Use one p and end with ion."
   }
 ];

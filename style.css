@@ -328,3 +328,6 @@ body:has(#motion:checked) #burst{display:none}
 /* Leave room to scroll the answer and feedback above a phone keyboard. */
 body.typing #keys{display:none}
 body.typing{padding-bottom:calc(100vh - var(--visible-height, 50vh))}
+
+#home{font:inherit;letter-spacing:inherit;gap:0;padding:0;background:none;border:0;box-shadow:none!important;border-radius:6px;min-height:36px}
+#home:focus-visible{outline:3px solid var(--grape);outline-offset:2px}

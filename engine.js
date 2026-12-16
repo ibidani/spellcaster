@@ -28,6 +28,7 @@
         this.data.trophies[i] ??= 0;
         this.data.best[i] ??= 0;
       }
+      this.data.paused ??= {};
       this.race = this.data.race;
     }
     get current() { return this.race && this.words.get(this.race.list[this.race.turns.length]); }
@@ -45,8 +46,9 @@
     // Keep a long cooldown even across tracks. Allow one delayed comeback per race.
     deal() {
       const {history, laps} = this.data;
+      const reserved = new Set(Object.values(this.data.paused).flatMap(r => r.list.slice(r.turns.length)));
       const pool = Array.from(this.words.values()).filter(w =>
-        w.stage === this.track.stage && w.word.length >= this.track.min && w.word.length <= this.track.max &&
+        w.stage === this.track.stage && !reserved.has(w.word) && w.word.length >= this.track.min && w.word.length <= this.track.max &&
         (!history[w.word] || laps - history[w.word].last >= GAP));
       const due = pool.filter(w => history[w.word]?.repair)
         .sort((a,b) => history[a.word].last - history[b.word].last);
@@ -74,11 +76,21 @@
       }
       return list;
     }
+    pause() {
+      if (!this.current) return;
+      this.data.paused[this.data.track] = this.race;
+      this.data.race = this.race = null;
+    }
     start(track) {
       if (this.race && !this.finished) return false;
       if (!tracks[track]) return false;
       delete this.data.grid;
       this.data.track = track;
+      if (this.data.paused[track]) {
+        this.data.race = this.race = this.data.paused[track];
+        delete this.data.paused[track];
+        return true;
+      }
       const list = this.deal();
       const risk = i => {
         const word = list[i];

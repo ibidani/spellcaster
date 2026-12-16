@@ -121,6 +121,7 @@
   $('byteCar').querySelector('.sprite').innerHTML = kart(true);
   function grid(index) {
     if (game.current) return;
+    document.body.classList.remove('charged','turbo');
     mode('grid');
     track = (index + Rally.tracks.length) % Rally.tracks.length;
     data.grid = track;
@@ -131,7 +132,9 @@
     $('track').textContent = course.name;
     $('level').textContent = course.level;
     $('best').textContent = 'Level ' + (track+1) + '/' + Rally.tracks.length + (data.best[track] ? ' · Best ' + data.best[track] : '');
-    $('target').textContent = 'Beat ' + course.pace.reduce((a,b) => a+b,0) + ' points!';
+    const paused = data.paused[track];
+    $('startLabel').textContent = paused ? 'Resume race' : 'Start race';
+    $('target').textContent = paused ? 'Saved at word ' + (paused.turns.length+1) + ' of 5.' : 'Beat ' + course.pace.reduce((a,b) => a+b,0) + ' points!';
     $('tracks').replaceChildren(...Rally.tracks.map((_,i) => {
       const dot = document.createElement('i');
       if (i === track) dot.className = 'active';
@@ -140,7 +143,15 @@
   }
   $('prev').onclick = () => grid(track-1);
   $('next').onclick = () => grid(track+1);
-  $('change').onclick = () => grid(track);
+  let returnToGrid = false;
+  function chooseTrack() {
+    if (moving) { returnToGrid = true; return; }
+    stopVoice();
+    game.pause();
+    grid(track);
+    $('start').focus({preventScroll:true});
+  }
+  $('home').onclick = $('change').onclick = chooseTrack;
   function start() {
     if (moving) return;
     if (!game.start(track)) return;
@@ -295,7 +306,10 @@
     setTimeout(() => {
       moving = false;
       document.body.classList.remove('moving','turbo');
-      if (game.finished) results(true);
+      if (returnToGrid) {
+        returnToGrid = false;
+        chooseTrack();
+      } else if (game.finished) results(true);
       else turn(true);
     }, 980);
   };

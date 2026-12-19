@@ -288,6 +288,7 @@
 
   $('play').onsubmit = event => {
     event.preventDefault();
+    stopRepeat();
     if (moving || !game.current || dialog.open) return;
     const turnResult = game.submit(input.value);
     if (turnResult === null) { input.focus(); return; }
@@ -366,9 +367,11 @@
         button.className = 'erase';
         button.setAttribute('aria-label','Backspace');
       }
-      button.onpointerdown = e => e.preventDefault();
-      button.onclick = () => {
-        if (moving || !game.current) return;
+      button.onclick = event => {
+        // Pointer presses already typed on contact. Keep keyboard, assistive
+        // technology and programmatic activation through the native button.
+        if (event.detail && window.PointerEvent) return;
+        if (moving || !game.current || dialog.open) return;
         const {selectionStart:a,selectionEnd:b} = input;
         if (key === '⌫') input.setRangeText('',a === b ? Math.max(0,a-1) : a,b,'end');
         else if (input.value.length-(b-a) < input.maxLength) input.setRangeText(key.toLowerCase(),a,b,'end');
@@ -379,6 +382,53 @@
     }
     $('keys').append(row);
   }
+  const keyboard = $('keys');
+  function hitKey(event) {
+    const direct = event.target.closest('button');
+    if (direct) return direct;
+    // In a gap, find the closest point on a key rectangle. Limit the
+    // distance so the empty ends of the shorter rows remain inactive.
+    let nearest, distance = 12 * 12;
+    for (const button of keysByCharacter.values()) {
+      const rect = button.getBoundingClientRect();
+      const dx = Math.max(rect.left - event.clientX, 0, event.clientX - rect.right);
+      const dy = Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom);
+      const squared = dx * dx + dy * dy;
+      if (squared < distance) {
+        nearest = button;
+        distance = squared;
+      }
+    }
+    return nearest;
+  }
+
+  let repeatTimer;
+  function stopRepeat() {
+    clearTimeout(repeatTimer);
+  }
+  keyboard.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || moving || !game.current || dialog.open) return;
+    const button = hitKey(event);
+    if (!button) return;
+    event.preventDefault();
+    stopRepeat();
+    button.click();
+    button.animate?.([{backgroundColor:'#ffdf56'}, {backgroundColor:'#ffdf56', offset:.6}, {}], 115);
+    if (!button.classList.contains('erase')) return;
+    button.setPointerCapture(event.pointerId);
+    function repeat() {
+      if (!button.hasPointerCapture(event.pointerId) || !input.value ||
+          moving || !game.current || dialog.open || keyboard.hidden) return;
+      button.click();
+      repeatTimer = setTimeout(repeat, 80);
+    }
+    repeatTimer = setTimeout(repeat, 420);
+  });
+  keyboard.addEventListener('lostpointercapture', event => {
+    if (event.target.classList.contains('erase')) stopRepeat();
+  });
+  window.addEventListener('blur', stopRepeat);
+  document.addEventListener('visibilitychange', stopRepeat);
   document.addEventListener('keydown', e => {
     if (e.isComposing || dialog.open || e.altKey || e.metaKey || e.ctrlKey || moving) return;
     if (document.body.dataset.mode === 'grid') {

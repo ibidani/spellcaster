@@ -203,7 +203,6 @@ dialog::backdrop{background:#231b46a6}
  #entry input{padding-inline:31px;font-size:clamp(16px,4.8vw,23px)}
  #clear{width:27px;height:27px;right:5px}
  .row button{position:relative;max-width:10%}
- .row button:after{content:'';position:absolute;inset:-6px -3px -7px}
  .row{gap:2.5px}
  #keys{margin-inline:-1.1%}
 }
@@ -380,3 +379,7 @@ body.typing{padding-bottom:calc(100vh - var(--visible-height, 50vh))}
  #lobby,#results{padding-block:3svh}
  #start{padding-block:1.8svh}
 }
+
+/* Let each thumb type independently without panning the keyboard. */
+#keys{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#keys button{touch-action:none}
